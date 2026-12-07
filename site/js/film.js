@@ -35,7 +35,10 @@ export function initFilm({ section, pin, canvas, clips, holds, focus, shifts, ge
       return { u: c, frame };
     }
     const c = clips[s.clip];
-    return { u: s.clip + k, frame: c.start + Math.round(k * (c.n - 1)) };
+    // ease out of the still and into the next one, so the picture never starts or stops abruptly
+    const e = lerp(k, k * k * (3 - 2 * k), 0.65);
+    const from = s.clip ? c.start - 1 : c.start, to = c.start + c.n - 1;   // start on the still that is already showing
+    return { u: s.clip + e, frame: from + e * (to - from) };
   }
 
   /* loading: frame 0 first, then the rest in order, a few at a time */
@@ -64,11 +67,17 @@ export function initFilm({ section, pin, canvas, clips, holds, focus, shifts, ge
   }
   new ResizeObserver(resize).observe(canvas); resize();
 
-  function draw(idx, fx, shift) {
+  function nearest(idx) {
     let f = null;
     for (let i = idx; i >= 0; i--) if (frames[i].ok) { f = frames[i]; break; }
     if (!f) for (let i = idx + 1; i < frames.length; i++) if (frames[i].ok) { f = frames[i]; break; }
-    if (!f) return;
+    return f;
+  }
+  // pos is fractional: the two neighbouring frames are cross-blended, so slow scrolling glides instead of stepping
+  function draw(pos, fx, shift) {
+    const idx = Math.floor(pos), frac = pos - idx;
+    const f = nearest(idx); if (!f) return;
+    const nx = frac > 0.02 && frames[idx + 1] && frames[idx + 1].ok ? frames[idx + 1] : null;
     const im = f.img, iw = im.naturalWidth, ih = im.naturalHeight;
     const s = Math.max(W / iw, H / ih), sw = W / s, sh = H / s;
     const sx = clamp(fx * iw - sw / 2, 0, iw - sw), sy = (ih - sh) / 2;
@@ -76,10 +85,20 @@ export function initFilm({ section, pin, canvas, clips, holds, focus, shifts, ge
     const dx = W / H > 1.2 ? Math.round(W * shift) : 0;
     if (dx) { ctx.fillStyle = "#0a0a0a"; ctx.fillRect(0, 0, dx, H); }
     ctx.drawImage(im, sx, sy, sw, sh, dx, 0, W, H);
+    if (nx && nx.img.naturalWidth === iw) { ctx.globalAlpha = frac; ctx.drawImage(nx.img, sx, sy, sw, sh, dx, 0, W, H); ctx.globalAlpha = 1; }
     if (dx) { // feather the left edge of the picture into the background
       const g = ctx.createLinearGradient(dx, 0, dx + W * 0.16, 0);
       g.addColorStop(0, "#0a0a0a"); g.addColorStop(1, "rgba(10,10,10,0)");
       ctx.fillStyle = g; ctx.fillRect(dx - 1, 0, W * 0.16 + 2, H);
+    }
+  }
+
+  // decode the frames around the playhead ahead of time, so drawing never waits on a decode
+  let decAt = -99;
+  function predecode(i) {
+    if (Math.abs(i - decAt) < 4) return; decAt = i;
+    for (let j = Math.max(0, i - 10); j <= Math.min(frames.length - 1, i + 10); j++) {
+      const f = frames[j]; if (f.ok && f.img.decode) f.img.decode().catch(() => {});
     }
   }
 
@@ -92,13 +111,13 @@ export function initFilm({ section, pin, canvas, clips, holds, focus, shifts, ge
 
   function tick(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    p = lerp(p, target, 1 - Math.pow(0.001, dt));
-    if (Math.abs(p - target) < 0.0003) p = target;
+    p = lerp(p, target, 1 - Math.pow(0.006, dt));
+    if (Math.abs(p - target) < 0.00008) p = target;
     const { u, frame } = locate(p);
     const c0 = Math.floor(u), k = u - c0;
     const fx = lerp(focus[c0], focus[Math.min(focus.length - 1, c0 + 1)], k);
     const sh = lerp(shifts[c0], shifts[Math.min(shifts.length - 1, c0 + 1)], k);
-    if (frame !== lastFrame || dirty) { draw(frame, fx, sh); lastFrame = frame; dirty = false; }
+    if (frame !== lastFrame || dirty) { draw(frame, fx, sh); lastFrame = frame; dirty = false; predecode(Math.round(frame)); }
     if (u !== lastU) {
       panels.forEach((el, i) => {
         const o = 1 - smooth(0.06, 0.26, Math.abs(u - i));
