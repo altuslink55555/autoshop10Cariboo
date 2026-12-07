@@ -99,8 +99,8 @@ function wireMenu() {
 
 /* ticker: two identical sets, track slides by exactly one set width, so the loop has no seam */
 const TICK = {
-  en: ["GRAND OPENING", "4.9★ ON GOOGLE", "OIL CHANGE $80", "BRAKES FROM $250", "MOST JOBS DONE IN UNDER AN HOUR", "UNDERCOATING FROM $130", "BOOK ONLINE 24/7"],
-  fr: ["GRANDE OUVERTURE", "4.9★ SUR GOOGLE", "VIDANGE D'HUILE 80 $", "FREINS À PARTIR DE 250 $", "LA PLUPART DES TRAVAUX EN MOINS D'UNE HEURE", "ANTIROUILLE À PARTIR DE 130 $", "RÉSERVEZ EN LIGNE 24/7"],
+  en: ["GRAND OPENING", "5★ ON GOOGLE", "OIL CHANGE $80", "BRAKES FROM $250", "MOST JOBS DONE IN UNDER AN HOUR", "UNDERCOATING FROM $130", "BOOK ONLINE 24/7"],
+  fr: ["GRANDE OUVERTURE", "5★ SUR GOOGLE", "VIDANGE D'HUILE 80 $", "FREINS À PARTIR DE 250 $", "LA PLUPART DES TRAVAUX EN MOINS D'UNE HEURE", "ANTIROUILLE À PARTIR DE 130 $", "RÉSERVEZ EN LIGNE 24/7"],
 };
 function buildTicker() {
   const track = document.getElementById("ticker"); if (!track) return;
