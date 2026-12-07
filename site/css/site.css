@@ -68,7 +68,7 @@ button { font: inherit; color: inherit; }
 /* ---------- ticker ---------- */
 .ticker { height: var(--tick-h); overflow: hidden; border-bottom: 1px solid var(--rule); background: var(--bg); display: flex; align-items: center; }
 .ticker-track { display: flex; flex: none; width: max-content; animation: tick 48s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
+@media (hover: hover) { .ticker:hover .ticker-track { animation-play-state: paused; } }
 .ticker-set { display: flex; flex: none; }
 .ticker-set span { font-size: 12px; letter-spacing: 0.14em; color: var(--amber); white-space: nowrap; padding: 0 0 0 18px; }
 .ticker-set span::after { content: "·"; padding-left: 18px; color: var(--gray); }
