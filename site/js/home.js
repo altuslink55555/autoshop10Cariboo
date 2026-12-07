@@ -5,7 +5,8 @@ import { terrain } from "../vendor/hairline.js";
 
 addStrings({
   "hero.eyebrow": { en: "Now open · 10 Cariboo Ave, Toronto", es: "Ya abrimos · 10 Cariboo Ave, Toronto", fr: "Maintenant ouvert · 10 Cariboo Ave, Toronto" },
-  "hero.h1": { en: "Drive Safe. Ride Smooth.", es: "Drive Safe. Ride Smooth.", fr: "Drive Safe. Ride Smooth." },
+  "hero.h1a": { en: "Drive Safe.", es: "Drive Safe.", fr: "Drive Safe." },
+  "hero.h1b": { en: "Ride Smooth.", es: "Ride Smooth.", fr: "Ride Smooth." },
   "hero.lede": { en: "Tire and auto maintenance, opened December 1. You get the price before we start, and most jobs are done within the hour.",
     es: "Llantas y mantenimiento automotriz, abiertos desde el 1 de diciembre. Le damos el precio antes de empezar y la mayoría de los trabajos quedan listos en menos de una hora.", fr: "Pneus et entretien automobile, ouvert depuis le 1er décembre. Vous avez le prix avant le début des travaux, et la plupart des services sont terminés en moins d’une heure." },
   "hero.cue": { en: "Scroll", es: "Deslice", fr: "Défilez" },
