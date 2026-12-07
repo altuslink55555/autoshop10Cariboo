@@ -1,8 +1,8 @@
 # Builds about.html and faq.html from index.html's shared header and mobile bar,
 # and keeps the footer identical on every page.  Run:  python build_pages.py
-import json, re, io
+import json, re, io, sys
 
-SITE = "site/"
+SITE = (sys.argv[1] if len(sys.argv) > 1 else "site") + "/"
 idx = open(SITE + "index.html", encoding="utf8").read()
 
 def block(src, start, end):
@@ -18,7 +18,7 @@ BOOK = f'<span class="btn-track"><button class="btn" type="button" data-book="">
 
 FOOTER = '''<footer class="site-footer">
   <hr class="rule">
-  <a class="foot-logo" href="./" aria-label="Canadian Legacy Auto and Tire Service, home"><img src="img/logo-badge.png" width="480" height="286" alt="Canadian Legacy Auto &amp; Tire Service" loading="lazy"></a>
+  <a class="foot-logo" href="./" aria-label="Canadian Legacy Auto and Tire Service, home"><img src="img/logo-badge.png" width="480" height="283" alt="Canadian Legacy Auto &amp; Tire Service" loading="lazy"></a>
   <div class="foot-grid">
     <div>
       <h3 data-i18n="f.pages">Pages</h3>
@@ -117,7 +117,6 @@ about = f'''  <section class="page-head">
     <div class="prose">
       <p data-i18n="ab.p1">Canadian Legacy Auto &amp; Tire Service opened on December 1 at 10 Cariboo Ave in Toronto. We are a new tire and auto maintenance shop, and we built it around two things: fair pricing and doing the job right.</p>
       <p data-i18n="ab.p2">We work on all makes and models. We are licensed and insured. Most jobs are done within the hour, and we text you when your car is ready.</p>
-      <p data-i18n="ab.p3">Hablamos español. Our team serves customers in English and Spanish.</p>
     </div>
   </section>
 
@@ -136,7 +135,6 @@ about = f'''  <section class="page-head">
     <li data-i18n="trust.licensed">Licensed &amp; Insured</li>
     <li><span class="star">4.9★</span> <span data-i18n="ab.rated">Rated on Google</span></li>
     <li data-i18n="ab.makes">All Makes &amp; Models</li>
-    <li>Hablamos Español</li>
   </ul>
 
   <hr class="rule">
@@ -188,7 +186,7 @@ open(SITE + "about.html", "w", encoding="utf8").write(page(
     about, "about.js"))
 open(SITE + "faq.html", "w", encoding="utf8").write(page(
     "faq.html", "FAQ | Canadian Legacy Auto & Tire Service, Toronto",
-    "Answers on appointments and walk-ins, oil change intervals, brake warning signs, brake job cost, undercoating and Spanish-language service.",
+    "Answers on appointments and walk-ins, oil change intervals, brake warning signs, brake job cost, and undercoating.",
     faq_body, "faq.js",
     '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n"))
 
@@ -322,8 +320,8 @@ open(SITE + "js/legal-strings.js", "w", encoding="utf8").write("export default "
 # strings for faq.js
 strings = {}
 for i, q in enumerate(faq):
-    strings[f"faq.q{i}"] = {l: q[l][0] for l in ("en", "es", "fr")}
-    strings[f"faq.a{i}"] = {l: q[l][1] for l in ("en", "es", "fr")}
+    strings[f"faq.q{i}"] = {l: q[l][0] for l in ("en", "fr")}
+    strings[f"faq.a{i}"] = {l: q[l][1] for l in ("en", "fr")}
 open(SITE + "js/faq-strings.js", "w", encoding="utf8").write("export default " + json.dumps(strings, ensure_ascii=False, indent=1) + ";\n")
 
 # footer on the home page too (replace the old contact strip once, then keep in sync)
