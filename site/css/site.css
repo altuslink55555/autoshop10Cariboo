@@ -361,7 +361,7 @@ button { font: inherit; color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track, .scroll-cue::before, .spot-dot::after { animation: none; }
+  .scroll-cue::before, .spot-dot::after { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
