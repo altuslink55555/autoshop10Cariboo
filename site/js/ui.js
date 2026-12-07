@@ -2,10 +2,10 @@
 // Cal.com booking, mobile menu, reveal-on-scroll.
 import { SHOP, serviceById } from "./data.js";
 
-/* ---------- language (EN / ES) ---------- */
+/* ---------- language (EN / FR) ---------- */
 const dict = {};
 export function addStrings(obj) { Object.assign(dict, obj); }
-const LANGS = ["en", "es", "fr"];
+const LANGS = ["en", "fr"];
 export function lang() { const l = document.documentElement.lang; return LANGS.includes(l) ? l : "en"; }
 export function t(key) { const e = dict[key]; return e ? e[lang()] ?? e.en : key; }
 
@@ -99,9 +99,8 @@ function wireMenu() {
 
 /* ticker: two identical sets, track slides by exactly one set width, so the loop has no seam */
 const TICK = {
-  en: ["GRAND OPENING", "4.9★ ON GOOGLE", "OIL CHANGE $80", "BRAKES FROM $250", "MOST JOBS DONE IN UNDER AN HOUR", "HABLAMOS ESPAÑOL", "UNDERCOATING FROM $130", "BOOK ONLINE 24/7"],
-  fr: ["GRANDE OUVERTURE", "4.9★ SUR GOOGLE", "VIDANGE D'HUILE 80 $", "FREINS À PARTIR DE 250 $", "LA PLUPART DES TRAVAUX EN MOINS D'UNE HEURE", "HABLAMOS ESPAÑOL", "ANTIROUILLE À PARTIR DE 130 $", "RÉSERVEZ EN LIGNE 24/7"],
-  es: ["GRAN APERTURA", "4.9★ EN GOOGLE", "CAMBIO DE ACEITE $80", "FRENOS DESDE $250", "LA MAYORÍA DE LOS TRABAJOS EN MENOS DE UNA HORA", "HABLAMOS ESPAÑOL", "ANTIOXIDANTE DESDE $130", "RESERVE EN LÍNEA 24/7"],
+  en: ["GRAND OPENING", "4.9★ ON GOOGLE", "OIL CHANGE $80", "BRAKES FROM $250", "MOST JOBS DONE IN UNDER AN HOUR", "UNDERCOATING FROM $130", "BOOK ONLINE 24/7"],
+  fr: ["GRANDE OUVERTURE", "4.9★ SUR GOOGLE", "VIDANGE D'HUILE 80 $", "FREINS À PARTIR DE 250 $", "LA PLUPART DES TRAVAUX EN MOINS D'UNE HEURE", "ANTIROUILLE À PARTIR DE 130 $", "RÉSERVEZ EN LIGNE 24/7"],
 };
 function buildTicker() {
   const track = document.getElementById("ticker"); if (!track) return;
@@ -136,28 +135,28 @@ export function initUI() {
 
 /* strings shared by header, ticker, bars */
 addStrings({
-  "nav.services": { en: "Services", es: "Servicios", fr: "Services" },
-  "nav.tires": { en: "Tires", es: "Llantas", fr: "Pneus" },
-  "nav.pricing": { en: "Pricing", es: "Precios", fr: "Tarifs" },
-  "nav.about": { en: "About", es: "Nosotros", fr: "À propos" },
-  "nav.faq": { en: "FAQ", es: "Preguntas", fr: "FAQ" },
-  "cta.book": { en: "Book now", es: "Reservar ahora", fr: "Réserver" },
-  "cta.service": { en: "Book auto service", es: "Reservar servicio", fr: "Réserver un service" },
-  "cta.schedule": { en: "Schedule an appointment", es: "Agendar una cita", fr: "Prendre rendez-vous" },
-  "cta.bookthis": { en: "Book", es: "Reservar", fr: "Réserver" },
-  "cta.call": { en: "Call", es: "Llamar", fr: "Appeler" },
-  "cta.add": { en: "Add to my visit", es: "Agregar a mi visita", fr: "Ajouter à ma visite" },
-  "cta.added": { en: "Added to my visit", es: "Agregado a mi visita", fr: "Ajouté à ma visite" },
-  "c.visit": { en: "Visit", es: "Visítenos", fr: "Adresse" },
-  "c.call": { en: "Call", es: "Llame", fr: "Téléphone" },
-  "c.hours": { en: "Hours", es: "Horario", fr: "Heures" },
-  "c.hours1": { en: "Mon to Fri 8AM to 6PM", es: "Lun a vie 8AM a 6PM", fr: "Lun au ven 8 h à 18 h" },
-  "c.hours2": { en: "Sat 9AM to 4PM. Sun closed.", es: "Sáb 9AM a 4PM. Dom cerrado.", fr: "Sam 9 h à 16 h. Dim fermé." },
-  "f.pages": { en: "Pages", es: "Páginas", fr: "Pages" },
-  "f.privacy": { en: "Privacy Policy", es: "Política de privacidad", fr: "Politique de confidentialité" },
-  "f.terms": { en: "Terms of Use", es: "Términos de uso", fr: "Conditions d'utilisation" },
-  "f.home": { en: "Home", es: "Inicio", fr: "Accueil" },
-  "f.contact": { en: "Contact", es: "Contacto", fr: "Contact" },
-  "f.follow": { en: "Follow", es: "Síganos", fr: "Suivez-nous" },
-  "cta.pricing": { en: "See full pricing", es: "Ver todos los precios", fr: "Voir tous les tarifs" },
+  "nav.services": { en: "Services", fr: "Services" },
+  "nav.tires": { en: "Tires", fr: "Pneus" },
+  "nav.pricing": { en: "Pricing", fr: "Tarifs" },
+  "nav.about": { en: "About", fr: "À propos" },
+  "nav.faq": { en: "FAQ", fr: "FAQ" },
+  "cta.book": { en: "Book now", fr: "Réserver" },
+  "cta.service": { en: "Book auto service", fr: "Réserver un service" },
+  "cta.schedule": { en: "Schedule an appointment", fr: "Prendre rendez-vous" },
+  "cta.bookthis": { en: "Book", fr: "Réserver" },
+  "cta.call": { en: "Call", fr: "Appeler" },
+  "cta.add": { en: "Add to my visit", fr: "Ajouter à ma visite" },
+  "cta.added": { en: "Added to my visit", fr: "Ajouté à ma visite" },
+  "c.visit": { en: "Visit", fr: "Adresse" },
+  "c.call": { en: "Call", fr: "Téléphone" },
+  "c.hours": { en: "Hours", fr: "Heures" },
+  "c.hours1": { en: "Mon to Fri 8AM to 6PM", fr: "Lun au ven 8 h à 18 h" },
+  "c.hours2": { en: "Sat 9AM to 4PM. Sun closed.", fr: "Sam 9 h à 16 h. Dim fermé." },
+  "f.pages": { en: "Pages", fr: "Pages" },
+  "f.privacy": { en: "Privacy Policy", fr: "Politique de confidentialité" },
+  "f.terms": { en: "Terms of Use", fr: "Conditions d'utilisation" },
+  "f.home": { en: "Home", fr: "Accueil" },
+  "f.contact": { en: "Contact", fr: "Contact" },
+  "f.follow": { en: "Follow", fr: "Suivez-nous" },
+  "cta.pricing": { en: "See full pricing", fr: "Voir tous les tarifs" },
 });
