@@ -61,6 +61,7 @@ def page(name, title, desc, body, script, extra_head=""):
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="canonical" href="https://canadianlegacyauto.com/{name}">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 {extra_head}</head>
