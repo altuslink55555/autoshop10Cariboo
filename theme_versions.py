@@ -29,6 +29,8 @@ PALETTES = {
             accent="#a3be8c", hi="#81a1c1", label="Polar Night / Frost White / Aurora Green / Blue"),
  "v4": dict(bg="#2d3a2f", surface="#3c4d3e", text="#fff3e7", gray="#c9a79d",
             accent=lighten("#527553", 0.12), hi=None, label="Cream / Blush / Sage / Forest"),
+ "v8": dict(bg="#ffffff", surface="#faf3ec", text="#2d3a2f", gray="#8c7a6e",
+            accent="#527553", hi=None, label="Cream / Blush / Sage / Forest on white (v4 x v7)"),
  "v5": dict(bg="#1a1d46", surface="#3b3b5e", text="#f4f0eb", gray="#c6a6a6",
             accent=lighten("#d5b0b0", -0.04), hi=None, label="Off-white / Dusty Rose / Indigo / Navy"),
  "v6": dict(bg="#0e2a44", surface="#123458", text="#edf7bd", gray="#8fb9c4",
@@ -37,7 +39,11 @@ PALETTES = {
             accent="#0066cc", hi=None, label="Apple-style light: White / Off White / Almost Black / Apple Blue"),
 }
 
+import sys as _sys
+_targets = _sys.argv[1:] or list(PALETTES.keys())
 for v, p in PALETTES.items():
+    if v not in _targets:
+        continue
     bg, surface, text, gray, accent = p["bg"], p["surface"], p["text"], p["gray"], p["accent"]
     hi = p["hi"] or accent
     accent_light = lighten(accent, 0.1)
