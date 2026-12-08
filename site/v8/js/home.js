@@ -1,7 +1,6 @@
 import { initUI, addStrings, lang, t } from "./ui.js";
 import { initFilm } from "./film.js";
 import { SERVICES, GROUPS, serviceById } from "./data.js";
-import { terrain } from "../vendor/hairline.js";
 
 addStrings({
   "hero.eyebrow": { en: "Now open · 10 Cariboo Ave, Toronto", fr: "Maintenant ouvert · 10 Cariboo Ave, Toronto" },
@@ -17,8 +16,10 @@ addStrings({
   "insp.eyebrow": { en: "Inspection", fr: "Inspection" },
   "insp.h2": { en: "Four systems we service, and what each one starts at.", fr: "Quatre systèmes que nous entretenons, et le prix de départ de chacun." },
   "insp.p": { en: "Tap a point for the price, add it to your visit, or book it on its own.", fr: "Touchez un point pour voir le prix, l’ajouter à votre visite ou le réserver seul." },
-  "pr.eyebrow": { en: "Price list", fr: "Liste de prix" },
-  "pr.h2": { en: "Everything we do, with the price next to it.", fr: "Tout ce que nous faisons, avec le prix à côté." },
+  "pr.eyebrow": { en: "What we do", fr: "Ce que nous faisons" },
+  "pr.h2": { en: "Our <span class=\"accent\">services</span>, priced up front.", fr: "Nos <span class=\"accent\">services</span>, prix annoncés d’avance." },
+  "svc.detailing": { en: "Auto detailing", fr: "Esthétique auto" },
+  "svc.detailing.sub": { en: "Sedan from $80 · SUV from $100", fr: "Berline dès 80 $ · VUS dès 100 $" },
   "pr.lede": { en: "You get the price before we start. Most jobs are done in about 45 to 60 minutes.", fr: "Vous avez le prix avant le début. La plupart des travaux prennent de 45 à 60 minutes." },
   "pr.hint": { en: "Tap any service to book it.", fr: "Touchez un service pour le réserver." },
   "from": { en: "from", fr: "dès" },
@@ -51,6 +52,52 @@ const ARROW = `<svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path
 const price = (s) => (s.from ? `<small>${t("from")}</small> ` : "") + `$${s.price}`;
 const row = (id) => { if (typeof id === "object") return `<li><span>${id.label[lang()]}</span><i></i><b>${id.value}</b></li>`; const s = serviceById(id); return `<li><span>${s[lang()]}</span><i></i><b>${price(s)}</b></li>`; };
 
+/* ---------- service cards: grayscale at rest, colour + clip on hover ---------- */
+const SVC_CARDS = [
+  { id: "oil", media: "oil", video: true },
+  { id: "brakes", media: "brakes", video: true },
+  { id: "tirechange", media: "tirechange", video: true },
+  { id: "align2", media: "align2", video: true },
+  { id: "align4", media: "align4", video: true },
+  { id: "storage", media: "storage", video: true },
+  { id: "plug", media: "plug", video: true },
+  { id: "patch", media: "patch", video: true },
+  { id: "valve", media: "valve", video: true },
+  { id: "tpms", media: "tpms", video: true },
+  { id: "diag", media: "diag", video: true },
+  { id: "undercoat", media: "undercoat", video: true },
+  { id: null, book: "Auto detailing", media: "detailing", video: false },
+];
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const HOVER = matchMedia("(hover: hover) and (pointer: fine)").matches;
+function setLive(card, on) {
+  card.classList.toggle("is-live", on);
+  const v = card.querySelector("video");
+  if (!v || REDUCED) return;
+  if (on) {
+    if (!v.src) v.src = v.dataset.src;
+    v.play().then(() => card.classList.add("is-playing")).catch(() => {});
+  } else { v.pause(); }
+}
+let cardIO = null;
+function wireCards() {
+  const cards = [...document.querySelectorAll(".svc")];
+  if (HOVER) {
+    cards.forEach((c) => {
+      c.addEventListener("pointerenter", () => setLive(c, true));
+      c.addEventListener("pointerleave", () => setLive(c, false));
+      c.addEventListener("focus", () => setLive(c, true));
+      c.addEventListener("blur", () => setLive(c, false));
+    });
+  } else {
+    // Touch screens have no hover: bring the card in the middle of the screen to life.
+    cardIO && cardIO.disconnect();
+    cardIO = new IntersectionObserver((es) => es.forEach((e) => setLive(e.target, e.isIntersecting)),
+      { rootMargin: "-35% 0px -35% 0px" });
+    cards.forEach((c) => cardIO.observe(c));
+  }
+}
+
 function buildChapters() {
   const L = lang();
   document.getElementById("chapter-panels").innerHTML = CHAPTERS.slice(1).map((c, i) => `
@@ -66,15 +113,27 @@ function buildChapters() {
     </article>`).join("");
   document.getElementById("film-index").innerHTML = CHAPTERS.map((c, i) =>
     `<li><button type="button" data-seek="${i}"><span>${c.n}</span> ${c.label[L]}</button></li>`).join("");
-  document.getElementById("price-groups").innerHTML = GROUPS.map((g) => `
-    <div class="pgroup reveal in">
-      <h3>${g[L]}</h3>
-      <ul class="prows">${SERVICES.filter((s) => s.group === g.id).map((s) => `
-        <li><button class="prow" type="button" data-book="${s.id}" aria-label="${t("cta.bookthis")}: ${s[L]}">
-          <span class="pname">${s[L]}${s.time ? `<em>${s.time}</em>` : ""}</span><b>${price(s)}</b>
-          <svg class="prow-go" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></li>`).join("")}
-      </ul>
-    </div>`).join("");
+  document.getElementById("pr-h2").innerHTML = t("pr.h2");
+  document.getElementById("svc-grid").innerHTML = SVC_CARDS.map((c, i) => {
+    const s = c.id ? serviceById(c.id) : null;
+    const name = s ? s[L] : t("svc.detailing");
+    const sub = s ? (s.time || "") : t("svc.detailing.sub");
+    const amt = s ? price(s) : `<small>${t("from")}</small> $80`;
+    return `
+    <button class="svc" type="button" data-book="${c.book || c.id}" style="--i:${i}" aria-label="${t("cta.bookthis")}: ${name}">
+      <span class="svc-media">
+        <img src="../media/svc/${c.media}.jpg" width="1040" height="650" alt="" loading="lazy">
+        ${c.video ? `<video muted loop playsinline preload="none" data-src="../media/svc/${c.media}.mp4" aria-hidden="true"></video>` : ""}
+      </span>
+      <span class="svc-shade"></span>
+      <span class="svc-body">
+        <span class="svc-name">${name}</span>
+        ${sub ? `<span class="svc-sub">${sub}</span>` : ""}
+        <span class="svc-price">${amt}<svg class="svc-go" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+      </span>
+    </button>`;
+  }).join("");
+  wireCards();
   film && film.refresh();
 }
 
@@ -83,8 +142,6 @@ initUI();
 buildChapters();
 document.addEventListener("lang:change", buildChapters);
 
-// Hairline Terrain, low intensity, behind the price list header
-terrain(document.getElementById("terrain"), { play: true, intensity: 0.5, theme: "dark", label: "Decorative surface plot" });
 
 const pin = document.getElementById("pin");
 film = initFilm({
