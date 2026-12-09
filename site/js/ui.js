@@ -158,5 +158,12 @@ addStrings({
   "f.home": { en: "Home", fr: "Accueil" },
   "f.contact": { en: "Contact", fr: "Contact" },
   "f.follow": { en: "Follow", fr: "Suivez-nous" },
+  "f.blurb": { en: "We respect your time and earn your trust, one job at a time. Honest quotes, on-time service, every visit.", fr: "Nous respectons votre temps et méritons votre confiance, un travail à la fois. Des prix honnêtes, un service à l’heure, à chaque visite." },
+  "f.monfri": { en: "Mon to Fri", fr: "Lun au ven" },
+  "f.monfri.h": { en: "8AM to 6PM", fr: "8 h à 18 h" },
+  "f.sat": { en: "Saturday", fr: "Samedi" },
+  "f.sat.h": { en: "9AM to 4PM", fr: "9 h à 16 h" },
+  "f.sun": { en: "Sunday", fr: "Dimanche" },
+  "f.closed": { en: "Closed", fr: "Fermé" },
   "cta.pricing": { en: "See full pricing", fr: "Voir tous les tarifs" },
 });
