@@ -197,7 +197,7 @@ button { font: inherit; color: inherit; }
 @media (max-height: 700px) and (max-width: 767px) { .arrival .lede { display: none; } }
 
 /* ---------- film hero (scroll-scrubbed) ---------- */
-.film { position: relative; height: 1200vh; }
+.film { position: relative; height: 940vh; }
 .film-pin { position: sticky; top: var(--top); height: calc(100vh - var(--top) - var(--bar-h)); height: calc(100svh - var(--top) - var(--bar-h)); overflow: clip; background: var(--bg); }
 #reel { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .film-scrim { position: absolute; inset: 0; pointer-events: none;
