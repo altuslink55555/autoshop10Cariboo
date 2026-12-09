@@ -439,3 +439,18 @@ button { font: inherit; color: inherit; }
   .foot-line { flex-direction: column; align-items: center; text-align: center; }
   .foot-legal { justify-content: center; }
 }
+
+/* ---------- footer hours chart ---------- */
+.hours-chart { border-collapse: separate; border-spacing: 0 6px; margin: -2px 0 0; font-size: 14px; }
+.hours-chart th, .hours-chart td { padding: 7px 11px; border: 1px solid var(--f-dim); border-left-width: 0; border-right-width: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hours-chart th { text-align: left; font-weight: 600; color: var(--f-text); border-left-width: 1px; border-radius: 8px 0 0 8px; }
+.hours-chart td { color: var(--f-text); }
+.hours-chart td:last-child { border-right-width: 1px; border-radius: 0 8px 8px 0; }
+.hours-chart .hc-to { padding: 7px 2px; color: var(--f-soft); }
+.hours-chart .hc-closed { color: var(--f-soft); text-align: center; }
+.hours-chart tr.is-today th, .hours-chart tr.is-today td { border-color: var(--f-accent); background: rgba(255, 255, 255, 0.05); }
+.hours-chart tr.is-today th { color: var(--f-accent); }
+.hours-chart + .foot-soft { margin-top: 6px; }
+.foot-row { grid-template-columns: auto 1.45fr 1.2fr 1.1fr; }
+@media (max-width: 1023px) { .foot-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .foot-row { grid-template-columns: 1fr; } .hours-chart { margin-left: auto; margin-right: auto; } }

@@ -125,8 +125,14 @@ function wireTilt() {
   });
 }
 
+/* ---------- footer hours chart: highlight today ---------- */
+function markToday() {
+  const d = new Date().getDay();
+  document.querySelectorAll(".hours-chart tr[data-day]").forEach((r) => r.classList.toggle("is-today", +r.dataset.day === d));
+}
+
 export function initUI() {
-  wireButtons(); wireReveals(); wireMenu(); wireTilt();
+  wireButtons(); wireReveals(); wireMenu(); wireTilt(); markToday();
   document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
   document.querySelectorAll("[data-lang-cycle]").forEach((b) => b.addEventListener("click", () => applyLang(LANGS[(LANGS.indexOf(lang()) + 1) % LANGS.length])));
   let l = "en"; try { l = localStorage.getItem("cl_lang") || "en"; } catch {}
@@ -158,6 +164,18 @@ addStrings({
   "f.home": { en: "Home", fr: "Accueil" },
   "f.contact": { en: "Contact", fr: "Contact" },
   "f.follow": { en: "Follow", fr: "Suivez-nous" },
+  "d.mon": { en: "Monday", fr: "Lundi" },
+  "d.tue": { en: "Tuesday", fr: "Mardi" },
+  "d.wed": { en: "Wednesday", fr: "Mercredi" },
+  "d.thu": { en: "Thursday", fr: "Jeudi" },
+  "d.fri": { en: "Friday", fr: "Vendredi" },
+  "d.sat": { en: "Saturday", fr: "Samedi" },
+  "d.sun": { en: "Sunday", fr: "Dimanche" },
+  "h.8": { en: "8:00 AM", fr: "8 h" },
+  "h.9": { en: "9:00 AM", fr: "9 h" },
+  "h.16": { en: "4:00 PM", fr: "16 h" },
+  "h.18": { en: "6:00 PM", fr: "18 h" },
+  "h.to": { en: "to", fr: "à" },
   "f.openh": { en: "Open hours", fr: "Heures d’ouverture" },
   "f.hoursnote": { en: "Walk-ins are always welcome.", fr: "Les clients sans rendez-vous sont toujours les bienvenus." },
   "f.contactus": { en: "Contact us", fr: "Nous joindre" },
