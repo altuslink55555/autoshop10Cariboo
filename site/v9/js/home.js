@@ -150,7 +150,7 @@ film = initFilm({
     { base: "../frames/f4/", d: 180, m: 90 },
     { base: "../frames/f5/", d: 180, m: 90 },
   ],
-  holds: [0.03, 0.55, 0.55, 0.6, 0.6, 0.7],
+  holds: [0.03, 0.2, 0.2, 0.2, 0.2, 0.3],
   focus: [0.56, 0.62, 0.5, 0.56, 0.55, 0.62],
   shifts: [0.12, 0.14, 0.2, 0.14, 0.16, 0.24],
   getPanels: () => [...pin.querySelectorAll(".panel")],
