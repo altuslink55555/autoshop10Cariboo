@@ -1,6 +1,5 @@
 import { initUI, addStrings } from "./ui.js";
 import tireStrings from "./tires-strings.js";
-import { terrain } from "../vendor/hairline.js";
 
 addStrings({
   "ab.eyebrow": { en: "About", fr: "À propos" },
@@ -24,7 +23,6 @@ addStrings({
 });
 addStrings(tireStrings);
 initUI();
-terrain(document.getElementById("terrain"), { play: true, intensity: 0.4, theme: "dark", label: "Decorative surface plot" });
 document.documentElement.classList.add("ready");
 
 // expanding cards: hover, focus or tap makes a card the active one
