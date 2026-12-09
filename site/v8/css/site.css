@@ -432,7 +432,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) {
   .svc-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .svc, .svc:nth-child(1), .svc:nth-child(2), .svc:nth-last-child(1), .svc:nth-last-child(2) { grid-column: span 1; aspect-ratio: 4 / 4.4; }
-  .svc:nth-child(1) { grid-column: span 2; aspect-ratio: 16 / 10; }
+  .svc:nth-child(1), .svc:nth-last-child(1) { grid-column: span 2; aspect-ratio: 16 / 10; }
   .svc-body { padding: 14px 14px; } .svc-name { font-size: 16px; } .svc-price { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .svc-media { transition: filter 0.2s; transform: none; } .svc.is-live .svc-media { transform: none; } }

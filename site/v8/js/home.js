@@ -60,11 +60,8 @@ const SVC_CARDS = [
   { id: "align2", media: "align2", video: true },
   { id: "align4", media: "align4", video: true },
   { id: "storage", media: "storage", video: true },
-  { id: "plug", media: "plug", video: true },
-  { id: "patch", media: "patch", video: true },
   { id: "valve", media: "valve", video: true },
   { id: "tpms", media: "tpms", video: true },
-  { id: "diag", media: "diag", video: true },
   { id: "undercoat", media: "undercoat", video: true },
   { id: null, book: "Auto detailing", media: "detailing", video: false },
 ];
