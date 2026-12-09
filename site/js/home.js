@@ -17,7 +17,7 @@ addStrings({
   "insp.h2": { en: "Four systems we service, and what each one starts at.", fr: "Quatre systèmes que nous entretenons, et le prix de départ de chacun." },
   "insp.p": { en: "Tap a point for the price, add it to your visit, or book it on its own.", fr: "Touchez un point pour voir le prix, l’ajouter à votre visite ou le réserver seul." },
   "pr.eyebrow": { en: "What we do", fr: "Ce que nous faisons" },
-  "pr.h2": { en: "Our <span class=\"accent\">services</span>, priced up front.", fr: "Nos <span class=\"accent\">services</span>, prix annoncés d’avance." },
+  "pr.h2": { en: "Our <span class=\"accent\">services</span>,<br>priced up front.", fr: "Nos <span class=\"accent\">services</span>,<br>prix annoncés d’avance." },
   "svc.detailing": { en: "Auto detailing", fr: "Esthétique auto" },
   "svc.detailing.sub": { en: "Sedan from $80 · SUV from $100", fr: "Berline dès 80 $ · VUS dès 100 $" },
   "pr.lede": { en: "You get the price before we start. Most jobs are done in about 45 to 60 minutes.", fr: "Vous avez le prix avant le début. La plupart des travaux prennent de 45 à 60 minutes." },

@@ -424,8 +424,8 @@ button { font: inherit; color: inherit; }
 /* ---------- v9: service cards (grayscale at rest, colour + clip on hover) ---------- */
 .prices-head h2 .accent { color: var(--amber); }
 .svc-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; padding-bottom: 24px; }
-.svc { grid-column: span 2; position: relative; display: block; aspect-ratio: 4 / 3.4; padding: 0; border: 0; border-radius: 14px;
-  overflow: hidden; background: var(--surface); cursor: pointer; text-align: left; color: var(--text); isolation: isolate;
+.svc { grid-column: span 2; position: relative; color: #f5f5f2; display: block; aspect-ratio: 4 / 3.4; padding: 0; border: 0; border-radius: 14px;
+  overflow: hidden; background: var(--surface); cursor: pointer; text-align: left; isolation: isolate;
   -webkit-tap-highlight-color: transparent; }
 .svc:nth-child(1), .svc:nth-child(2), .svc:nth-last-child(1), .svc:nth-last-child(2) { grid-column: span 3; aspect-ratio: 16 / 10; }
 .svc-media, .svc-media img, .svc-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -452,3 +452,7 @@ button { font: inherit; color: inherit; }
   .svc-body { padding: 14px 14px; } .svc-name { font-size: 16px; } .svc-price { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .svc-media { transition: filter 0.2s; transform: none; } .svc.is-live .svc-media { transform: none; } }
+/* v8: light theme, so card text needs its own colours to read over the footage */
+.svc-shade { background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 62%, rgba(0,0,0,0.85) 100%); }
+.svc-name { color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,0.65); }
+.svc-price { color: #a8d5a2; }
